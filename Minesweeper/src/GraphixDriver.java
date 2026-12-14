@@ -2,7 +2,7 @@ import javafx.application.Application;
 
 public class GraphixDriver {
 
-	public static void main(String[] args) extends Application{
+	public static void main(String[] args) {
 		// TODO
 	}
 
