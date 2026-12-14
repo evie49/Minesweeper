@@ -1,8 +1,16 @@
 import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
-public class GraphixDriver {
+public class GraphixDriver extends Application {
 
-	public static void main(String[] args) {
+	public static void main() {
+		launch();
+		// TODO
+	}
+	
+	@Override
+	public void start(Stage stage) {
 		// TODO
 	}
 
