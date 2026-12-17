@@ -3,6 +3,7 @@
 	<name>Minesweeper</name>
 	<comment></comment>
 	<projects>
+		<project>repository</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>
