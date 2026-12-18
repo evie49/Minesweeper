@@ -5,6 +5,8 @@ public class Tile {
 	private boolean flagged;
 	private boolean shown;
 	private int number;
+	private int xcoord;
+	private int ycoord;
 	
 	// Default constructor if no params passed
 	Tile() {
@@ -14,11 +16,16 @@ public class Tile {
 		number = 0;
 	}
 	
-	Tile(boolean bombStat, int number) {
+	Tile(boolean bombStat, int xcoord, int ycoord) {
 		this.bombStat = bombStat;
 		flagged = false;
 		shown = false;
-		this.number = number;
+		this.xcoord = xcoord;
+		this.ycoord = ycoord; 
+	}
+	
+	public void setNumber(int number) {
+		this.number = number; 
 	}
 	
 	

@@ -1,15 +1,9 @@
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
-import javafx.scene.layout.StackPane;
-import javafx.scene.text.Font;
-import javafx.scene.control.Button;
-import javafx.scene.layout.HBox; 
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
-import javafx.geometry.Pos; 
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 
 public class GraphixDriver extends Application {
@@ -26,18 +20,8 @@ public class GraphixDriver extends Application {
 		MenuItem lvlEasy = new MenuItem("Easy");
 		MenuItem lvlMed = new MenuItem("Medium");
 		MenuItem lvlHard = new MenuItem("Hard");
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		lvlSelect.getItems().addAll(lvlEasy,lvlMed,lvlHard);
+		root.getChildren().addAll(lvlSelect);
 		
 		
 		
