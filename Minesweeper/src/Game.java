@@ -5,7 +5,7 @@
 public class Game {
 	
 	private int level;
-	private int[][] board;
+	private Board board; 
 	
 	Game(int level) {
 		this.level = level;
