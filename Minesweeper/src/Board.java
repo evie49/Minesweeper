@@ -9,59 +9,145 @@ public class Board {
 	private int dimensions;
 	private Tile[][] gameboard;
 	private ArrayList<int[]> bomblocation = new ArrayList<>();
+	
+	Board() {
+		dimensions = 18;
+		gameboard = new Tile[18][18];
+		setup();
+	}
+	
+	public int reveal(int x, int y) {
+		gameboard[x][y].setShown(true);
+		return gameboard[x][y].getNumber();
+	}
+	
+	public boolean getFlagTile(int x, int y) {
+		return gameboard[x][y].getFlagged();
+	}
+	
+	public void setFlagTile(int x, int y) {
+		gameboard[x][y].setFlagged(!gameboard[x][y].getFlagged());
+	}
+	
+	
+	public void setup() { // no bombs or numbers, modify later with lev
+		
+			for (int i = 0; i < dimensions; i++) { // x
+				for (int j = 0; j < dimensions; j++) { // y
+					gameboard[i][j] = new Tile(i,j);
+				}
+			}
+	}
+	
+	// setting up bombs
+	public void populate(int x, int y) {
+		int k = 40;
+		int[] initcoords = {x, y}; 
+		while (bomblocation.size()<=k) {
+			int[] bcoord = {(int)(Math.random()*10 + 1),(int)(Math.random()*10 + 1)};
+			while (bomblocation.contains(bcoord)||initcoords.equals(bcoord)) {
+				bcoord[0] = (int)(Math.random()*10 + 1);
+			}
+			bomblocation.add(bcoord);
+			gameboard[bcoord[0]][bcoord[1]].setBombStat(true);
+			gameboard[bcoord[0]][bcoord[1]].setNumber(9); 
+		}
+		assignNum();
+	}
+	
+	public void assignNum() {
+		for (int i = 0; i < dimensions; i++) {
+			for (int j = 0; j < dimensions; j++) {
+				if (!gameboard[i][j].getBombStat()) {
+					if (i-1 < 0||i+1 >= dimensions||j+1 >= dimensions||j-1 < 0) { // seeing all the edges
+						gameboard[i][j].setNumber(edgeCalc(i,j));
+					}
+					else { // general check 8
+						gameboard[i][j].setNumber(genCalc(i,j));
+					}
+				}
+			}
+		}
+	}
 
-	
-	Board(int dimensions) {
-		this.dimensions = dimensions;
-		gameboard = new Tile[dimensions][dimensions]; 
-	}
-	
-	public void numberSetup() {
-		int numberCt = 0;
-		for (int i = 0; i <= dimensions; i++) {
-			for (int j = 0; j <= dimensions; j++) {
-				numberCt = 0;
-				// find number of bombs touching then call .setNumber from Tile class
+	// helper method for assignNum
+	public int edgeCalc(int i, int j) {
+		int bombCt = 0;
+		if (i-1 >= 0) {
+			if (gameboard[i-1][j].getBombStat()) {
+				bombCt += 1;
 			}
-		}
-	}
-	
-	public void boardsetup() { // does not include number
-		int[] loc = new int[2];
-		for (int i = 0; i <= dimensions; i++) { // x
-			for (int j = 0; j <= dimensions; j++) { // y
-				loc[0] = i;
-				loc[1] = j;
-				if (bomblocation.contains(loc)) {
-					gameboard[i][j] = new Tile(true, i, j);
+			if (j-1 >=0) {
+				if (gameboard[i-1][j-1].getBombStat()) {
+					bombCt += 1;
 				}
-				else {
-					gameboard[i][j] = new Tile(false, i, j);
+			}
+			if (j+1 < dimensions) {
+				if (gameboard[i-1][j+1].getBombStat()) {
+					bombCt += 1;
 				}
 			}
 		}
+		if (i+1 < dimensions) {
+			if (gameboard[i+1][j].getBombStat()) {
+				bombCt += 1;
+			}
+			if (j-1 >= 0) {
+				if (gameboard[i+1][j-1].getBombStat()) {
+					bombCt += 1;
+				}
+			}
+			if (j+1 < dimensions) {
+				if (gameboard[i+1][j+1].getBombStat()) {
+					bombCt += 1;
+				}
+			}
+			if (j-1 >= 0) {
+				if (gameboard[i][j-1].getBombStat()) {
+					bombCt += 1;
+				}
+			}
+			if (j+1 < dimensions) {
+				if (gameboard[i][j+1].getBombStat()) {
+					bombCt += 1;
+				}
+			}
+		}
+		return bombCt;
 	}
 	
-	public void setbombloc() throws Exception {
-		try {
-			int k = 99;
-			if (dimensions <=10) {
-				k = 10;
-			}
-			else if (dimensions <= 18) {
-				k = 40;
-			}
-			while (bomblocation.size()<=k) {
-				int[] bcoord = {(int)(Math.random()*10 + 1),(int)(Math.random()*10 + 1)};
-				while (bomblocation.contains(bcoord)) {
-					bcoord[0] = (int)(Math.random()*10 + 1);
-				}
-				bomblocation.add(bcoord);
-			}
+	// TODO write more efficiently
+	// helper method for assignNum
+	public int genCalc(int i, int j) {
+		int bombCt = 0;
+		
+		if (gameboard[i-1][j].getBombStat()) { 
+			bombCt += 1;
 		}
-		catch (Exception e) {
-			e.printStackTrace();
+		if (gameboard[i-1][j-1].getBombStat()) { 
+			bombCt += 1;
 		}
+		if (gameboard[i-1][j+1].getBombStat()) {
+			bombCt += 1;
+		}
+		if (gameboard[i][j-1].getBombStat()) {
+			bombCt += 1;
+		}
+		if (gameboard[i][j+1].getBombStat()) {
+			bombCt += 1;
+		}
+		if (gameboard[i+1][j].getBombStat()) { 
+			bombCt += 1;
+		}
+		if (gameboard[i+1][j-1].getBombStat()) { 
+			bombCt += 1;
+		}
+		if (gameboard[i+1][j+1].getBombStat()) {
+			bombCt += 1;
+		}
+		return bombCt;
 	}
+	
+	
 	
 }

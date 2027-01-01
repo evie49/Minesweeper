@@ -14,12 +14,15 @@ public class Tile {
 		flagged = false;
 		shown = false;
 		number = 0;
+		xcoord = 0;
+		ycoord = 0;
 	}
 	
-	Tile(boolean bombStat, int xcoord, int ycoord) {
-		this.bombStat = bombStat;
-		flagged = false;
+	Tile(int xcoord, int ycoord) {
+		this.bombStat = false;
+		flagged = false; // this was false but had to be flipped to true talk initialisation
 		shown = false;
+		number = 0;
 		this.xcoord = xcoord;
 		this.ycoord = ycoord; 
 	}
@@ -28,6 +31,17 @@ public class Tile {
 		this.number = number; 
 	}
 	
+	public void setBombStat(boolean bombStat) {
+		this.bombStat = bombStat; 
+	}
+	
+	public void setFlagged(boolean flagged) {
+		this.flagged = flagged;
+	}
+	
+	public void setShown(boolean shown) {
+		this.shown = shown; 
+	}
 	
 	// accessor methods
 	
